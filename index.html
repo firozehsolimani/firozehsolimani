@@ -909,6 +909,73 @@ footer {
 }
 
 </style>
+  <style>
+
+.personal-bookshelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin: 35px 0;
+}
+
+.personal-book {
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #d5e0e5;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.personal-book:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.personal-book img {
+  width: 100%;
+  max-width: 175px;
+  height: 245px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 20px;
+  transition: transform 0.3s;
+}
+
+.personal-book img:hover {
+  transform: scale(1.05);
+}
+
+.personal-book h3 {
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.book-author {
+  font-size: 14px;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.book-topic {
+  color: #0d9488;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.book-description {
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .personal-bookshelf {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
 </head>
 <body>
 
@@ -1503,11 +1570,11 @@ These experiences and interests continue to shape my understanding of human cons
 </p>
 
 <p>
-  <strong>Yeah,Your Self…</strong>
+  <strong>Yeah,YourSelf…</strong>
 </p>
 
 <p>
-    <strong>And perhaps this Self is the entire universe.</strong>
+    <strong>And they say: perhaps this Self is the entire universe.</strong>
 </p>
 
  <p>
@@ -1515,6 +1582,94 @@ These experiences and interests continue to shape my understanding of human cons
 </p>   
   </div>
 </section>
+    <!-- BOOKS AND INSPIRATIONS -->
+
+<div id="books-inspirations">
+
+  <h3>Books &amp; Inspirations</h3>
+
+  <div class="personal-bookshelf">
+
+    <!-- CARL JUNG -->
+
+    <article class="personal-book">
+
+      <img src="jung-book.jpg"
+           alt="The Undiscovered Self by Carl Gustav Jung">
+
+      <h3>The Undiscovered Self</h3>
+
+      <p class="book-author">
+        Carl Gustav Jung
+      </p>
+
+      <p class="book-topic">
+        Self-Discovery
+      </p>
+
+      <p class="book-description">
+        An exploration of self-discovery,
+        the unconscious mind, individual authenticity,
+        and inner freedom beyond collective expectations.
+      </p>
+
+    </article>
+
+    <!-- RAYMOND MOODY -->
+
+    <article class="personal-book">
+
+      <img src="moody-book.jpg"
+           alt="Life After Life by Raymond Moody">
+
+      <h3>Life After Life</h3>
+
+      <p class="book-author">
+        Dr. Raymond A. Moody Jr.
+      </p>
+
+      <p class="book-topic">
+        Consciousness
+      </p>
+
+      <p class="book-description">
+        A pioneering exploration of near-death
+        experiences, the nature of consciousness,
+        and the profound mysteries of human existence.
+      </p>
+
+    </article>
+
+    <!-- RUMI -->
+
+    <article class="personal-book">
+
+      <img src="rumi-book.jpg"
+           alt="The Masnavi by Jalal al-Din Rumi">
+
+      <h3>The Masnavi</h3>
+
+      <p class="book-author">
+        Jalal al-Din Rumi
+      </p>
+
+      <p class="book-topic">
+        Divine Love
+      </p>
+
+      <p class="book-description">
+        A timeless journey through divine love,
+        spiritual awakening, self-transcendence,
+        and the search for unity with the Divine.
+      </p>
+
+    </article>
+
+  </div>
+
+</div>
+
+<!-- END BOOKS AND INSPIRATIONS -->
 
 <!-- RESEARCH -->
 
