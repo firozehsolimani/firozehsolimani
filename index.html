@@ -2,6 +2,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics with cookie consent -->
+<script>
+(function () {
+  const ID = 'G-C185NNXR5W';
+  const KEY = 'firozeh_analytics_consent';
+  const PATH = '/firozehsolimani/';
+  let started = false;
+
+  function getConsent() {
+    try { return localStorage.getItem(KEY); }
+    catch (e) { return null; }
+  }
+
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    gtag('js', new Date());
+    gtag('config', ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: 'none',
+      cookie_path: PATH
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src =
+      'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(script);
+  }
+
+  if (getConsent() === 'accepted') {
+    startAnalytics();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const panel = document.createElement('div');
+
+    panel.style.cssText =
+      'position:fixed;bottom:40px;left:16px;right:16px;' +
+      'max-width:440px;padding:20px;background:#fff;' +
+      'color:#222;border:1px solid #ddd;border-radius:12px;' +
+      'box-shadow:0 4px 20px #0002;z-index:99999;';
+
+    panel.innerHTML = `
+      <p>Allow optional Google Analytics cookies
+      to help me understand website visits?</p>
+      <button type="button" id="analyticsAccept">Accept</button>
+      <button type="button" id="analyticsReject">Reject</button>
+    `;
+
+    panel.hidden = getConsent() !== null;
+    document.body.appendChild(panel);
+
+    const settings = document.createElement('button');
+    settings.type = 'button';
+    settings.textContent = 'Cookie settings';
+    settings.style.cssText =
+      'position:fixed;bottom:8px;left:16px;z-index:99998;';
+    document.body.appendChild(settings);
+
+    settings.onclick = function () {
+      panel.hidden = !panel.hidden;
+    };
+
+    function choose(accepted) {
+      try {
+        localStorage.setItem(
+          KEY, accepted ? 'accepted' : 'rejected'
+        );
+      } catch (e) {}
+
+      panel.hidden = true;
+
+      if (accepted) {
+        startAnalytics();
+      } else {
+        window['ga-disable-' + ID] = true;
+
+        ['_ga', '_ga_C185NNXR5W'].forEach(function (name) {
+          document.cookie = name +
+            '=; Max-Age=0; Path=' + PATH;
+        });
+
+        if (started) location.reload();
+      }
+    }
+
+    panel.querySelector('#analyticsAccept').onclick =
+      function () { choose(true); };
+
+    panel.querySelector('#analyticsReject').onclick =
+      function () { choose(false); };
+  });
+})();
+</script>
+<!-- End Google Analytics -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
