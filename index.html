@@ -800,6 +800,115 @@ footer {
 }
 
 </style>
+  <style>
+
+#scientific-journey {
+  margin: 40px 0;
+}
+
+.sj-panel {
+  background: radial-gradient(
+    ellipse at center,
+    #142b46 0%,
+    #07111f 70%
+  );
+  border: 1px solid #26465a;
+  border-radius: 20px;
+  padding: 20px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.sj-map {
+  width: 100%;
+  height: 520px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sj-button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 26px;
+  border: 1px solid #2dd4bf;
+  border-radius: 30px;
+  background: #0f766e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sj-button:hover {
+  background: #0d9488;
+}
+
+.sj-select {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  margin: 10px 0 20px;
+  border-radius: 10px;
+  border: 1px solid #42627c;
+  background: #16283d;
+  color: white;
+  font-size: 14px;
+}
+
+.sj-marker {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: #2dd4bf;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #2dd4bf;
+  cursor: pointer;
+  animation: sj-glow 2s infinite;
+}
+
+@keyframes sj-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px #2dd4bf;
+  }
+  50% {
+    box-shadow: 0 0 22px #2dd4bf;
+  }
+}
+
+#scientific-journey .maplibregl-popup-content {
+  background: #101f32;
+  color: white;
+  border: 1px solid #2dd4bf;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#scientific-journey .maplibregl-popup-content strong {
+  color: #5eead4;
+}
+
+#scientific-journey .maplibregl-popup-close-button {
+  color: white;
+}
+
+@media (max-width: 650px) {
+  .sj-map {
+    height: 400px;
+  }
+
+  .sj-panel {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sj-marker {
+    animation: none;
+  }
+}
+
+</style>
 </head>
 <body>
 
@@ -994,7 +1103,279 @@ footer {
         into solutions that matter.
       </strong>
     </p>
+<!-- MY SCIENTIFIC JOURNEY -->
 
+<div id="scientific-journey">
+
+  <h2>My Scientific Journey</h2>
+
+  <p>
+    Connecting science, cultures, and people
+    through international research and collaboration.
+  </p>
+
+  <div class="sj-panel">
+
+    <button id="sj-launch"
+            class="sj-button"
+            type="button">
+      Explore My Scientific Journey
+    </button>
+
+    <select id="sj-location"
+            class="sj-select"
+            aria-label="Select a scientific location"
+            hidden>
+
+      <option value="">
+        Select a research destination
+      </option>
+
+    </select>
+
+    <div id="sj-globe"
+         class="sj-map"
+         hidden>
+    </div>
+
+    <p id="sj-status"
+       aria-live="polite"
+       style="color:#94a3b8;
+              text-align:center;
+              font-size:12px;">
+
+      Discover my research journey around the world.
+
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+(function () {
+
+  const button = document.getElementById('sj-launch');
+  const container = document.getElementById('sj-globe');
+  const selector = document.getElementById('sj-location');
+  const status = document.getElementById('sj-status');
+
+  const locations = [
+
+    {
+      title: 'Khorramabad, Iran',
+      coords: [48.3558, 33.4878],
+      info: 'Research Assistant | 2020–2021'
+    },
+
+    {
+      title: 'Bari, Italy',
+      coords: [16.8719, 41.1171],
+      info: 'PhD in Industry 4.0 | Politecnico di Bari'
+    },
+
+    {
+      title: 'Foggia, Italy',
+      coords: [15.5446, 41.4622],
+      info: 'Researcher | CREA'
+    },
+
+    {
+      title: 'Wageningen, Netherlands',
+      coords: [5.6654, 51.9692],
+      info: 'IPPS7 | Scientific Contribution | 2022'
+    },
+
+    {
+      title: 'Lincoln, USA',
+      coords: [-96.7026, 40.8136],
+      info: 'IPPS8 | Poster Presentation | 2024'
+    },
+
+    {
+      title: 'Bologna, Italy',
+      coords: [11.3426, 44.4949],
+      info: 'IWC4 | Oral and Poster Presentations | 2026'
+    },
+
+    {
+      title: 'Portici, Italy',
+      coords: [14.337, 40.8157],
+      info: 'PHEN-ITALY | Oral Presentation | 2026'
+    },
+
+    {
+      title: 'Accra, Ghana',
+      coords: [-0.187, 5.6037],
+      info: 'IPPS9 | Oral Presentation | 2026'
+    },
+
+    {
+      title: 'Göttingen, Germany',
+      coords: [9.9158, 51.5413],
+      info: 'BioHackathon Germany | Global Wheat | 2026'
+    }
+
+  ];
+
+  button.addEventListener('click', async function () {
+
+    button.disabled = true;
+    button.textContent = 'Loading interactive globe...';
+
+    try {
+
+      const css = document.createElement('link');
+
+      css.rel = 'stylesheet';
+      css.href =
+        'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css';
+
+      await new Promise(function (resolve, reject) {
+        css.onload = resolve;
+        css.onerror = reject;
+        document.head.appendChild(css);
+      });
+
+      const maplibregl = await import(
+        'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs'
+      );
+
+      container.hidden = false;
+
+      const map = new maplibregl.Map({
+
+        container: 'sj-globe',
+
+        style:
+          'https://tiles.openfreemap.org/styles/dark',
+
+        center: [12, 35],
+
+        zoom: 1.4,
+
+        pitch: 0,
+
+        scrollZoom: false
+
+      });
+
+      map.on('style.load', function () {
+
+        map.setProjection({
+          type: 'globe'
+        });
+
+      });
+
+      map.addControl(
+        new maplibregl.NavigationControl(),
+        'top-right'
+      );
+
+      map.addControl(
+        new maplibregl.GlobeControl(),
+        'top-right'
+      );
+
+      const markers = [];
+
+      map.on('load', function () {
+
+        locations.forEach(function (location, index) {
+
+          const pin = document.createElement('button');
+
+          pin.type = 'button';
+          pin.className = 'sj-marker';
+          pin.setAttribute('aria-label', location.title);
+
+          const popup = new maplibregl.Popup({
+            offset: 18
+          }).setHTML(
+            '<strong>' + location.title + '</strong>' +
+            '<p>' + location.info + '</p>'
+          );
+
+          const marker = new maplibregl.Marker({
+            element: pin,
+            anchor: 'center'
+          })
+            .setLngLat(location.coords)
+            .setPopup(popup)
+            .addTo(map);
+
+          markers.push(marker);
+
+          const option = document.createElement('option');
+
+          option.value = index;
+          option.textContent = location.title;
+
+          selector.appendChild(option);
+
+        });
+
+        selector.hidden = false;
+        button.hidden = true;
+
+        status.textContent =
+          'Rotate the globe or select a destination to explore.';
+
+      });
+
+      selector.addEventListener('change', function () {
+
+        if (selector.value === '') return;
+
+        const index = Number(selector.value);
+
+        markers.forEach(function (marker) {
+
+          if (marker.getPopup().isOpen()) {
+            marker.togglePopup();
+          }
+
+        });
+
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        map.flyTo({
+
+          center: locations[index].coords,
+
+          zoom: 6,
+
+          duration: reducedMotion ? 0 : 2200
+
+        });
+
+        markers[index].togglePopup();
+
+      });
+
+    } catch (error) {
+
+      button.disabled = false;
+      button.textContent = 'Retry loading globe';
+
+      status.textContent =
+        'The globe could not be loaded. Please try again.';
+
+      console.error(error);
+
+    }
+
+  });
+
+})();
+
+</script>
+
+<!-- END MY SCIENTIFIC JOURNEY -->
     <h2>Beyond Research</h2>
 
     <p>
@@ -1462,231 +1843,7 @@ These experiences and interests continue to shape my understanding of human cons
   </div>
 
 </section>
-<!-- MY SCIENTIFIC JOURNEY -->
 
-<section id="scientific-journey"
-         class="content-section">
-
-  <h2>My Scientific Journey</h2>
-
-  <p>
-    A journey across countries, cultures,
-    scientific disciplines, and international
-    research collaborations.
-  </p>
-
-  <button id="loadJourneyMap"
-          type="button"
-          style="
-            background:#0f766e;
-            color:white;
-            padding:12px 24px;
-            border:0;
-            border-radius:8px;
-            cursor:pointer;
-            font-size:16px;
-          ">
-    Explore My Scientific Journey
-  </button>
-
-  <div id="journeyMap"
-       hidden
-       style="
-         width:100%;
-         height:480px;
-         margin-top:25px;
-         border-radius:15px;
-         overflow:hidden;
-       ">
-  </div>
-
-  <p style="font-size:12px;margin-top:10px;">
-    Interactive map powered by OpenStreetMap
-    and Leaflet. External map resources are
-    loaded when you open the map.
-  </p>
-
-</section>
-
-<script>
-
-(function () {
-
-  const button = document.getElementById('loadJourneyMap');
-  const container = document.getElementById('journeyMap');
-
-  button.addEventListener('click', async function () {
-
-    button.disabled = true;
-    button.textContent = 'Loading map...';
-
-    try {
-
-      const css = document.createElement('link');
-
-      css.rel = 'stylesheet';
-      css.href =
-        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-
-      await new Promise(function (resolve, reject) {
-        css.onload = resolve;
-        css.onerror = reject;
-        document.head.appendChild(css);
-      });
-
-      if (!window.L) {
-
-        const script = document.createElement('script');
-
-        script.src =
-          'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-
-        await new Promise(function (resolve, reject) {
-          script.onload = resolve;
-          script.onerror = reject;
-          document.head.appendChild(script);
-        });
-
-      }
-
-      container.hidden = false;
-
-      const map = L.map('journeyMap', {
-        scrollWheelZoom: false
-      });
-
-      L.tileLayer(
-        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-          maxZoom: 19,
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }
-      ).addTo(map);
-
-      const locations = [
-
-        // IRAN
-
-        {
-          coords: [33.4878, 48.3558],
-          title: 'Khorramabad, Iran',
-          description:
-            'Research Assistant<br>2020–2021'
-        },
-
-        // ITALY - PHD
-
-        {
-          coords: [41.1171, 16.8719],
-          title: 'Bari, Italy',
-          description:
-            'PhD in Industry 4.0<br>Politecnico di Bari<br>2021–2025'
-        },
-
-        // ITALY - CREA
-
-        {
-          coords: [41.4622, 15.5446],
-          title: 'Foggia, Italy',
-          description:
-            'Researcher at CREA<br>AI-driven Plant Phenotyping<br>Since 2025'
-        },
-
-        // NETHERLANDS
-
-        {
-          coords: [51.9692, 5.6654],
-          title: 'Wageningen, Netherlands',
-          description:
-            '7th International Plant Phenotyping Symposium<br>Scientific Contribution — 2022'
-        },
-
-        // USA
-
-        {
-          coords: [40.8136, -96.7026],
-          title: 'Lincoln, USA',
-          description:
-            '8th International Plant Phenotyping Symposium<br>Poster Presentation — 2024'
-        },
-
-        // BOLOGNA
-
-        {
-          coords: [44.4949, 11.3426],
-          title: 'Bologna, Italy',
-          description:
-            '4th International Wheat Congress<br>Oral and Poster Presentations — 2026'
-        },
-
-        // PORTICI
-
-        {
-          coords: [40.8157, 14.337],
-          title: 'Portici, Italy',
-          description:
-            'PHEN-ITALY<br>Oral Presentation — 2026'
-        },
-
-        // GHANA
-
-        {
-          coords: [5.6037, -0.187],
-          title: 'Accra, Ghana',
-          description:
-            '9th International Plant Phenotyping Symposium<br>Oral Presentation — 2026'
-        },
-
-        // GERMANY
-
-        {
-          coords: [51.5413, 9.9158],
-          title: 'Göttingen, Germany',
-          description:
-            '5th BioHackathon Germany<br>Global Wheat Collaboration — 2026'
-        }
-
-      ];
-
-      locations.forEach(function (location) {
-
-        L.marker(location.coords)
-          .addTo(map)
-          .bindPopup(
-            '<strong>' + location.title + '</strong>' +
-            '<br>' + location.description
-          );
-
-      });
-
-      map.fitBounds(
-        locations.map(function (location) {
-          return location.coords;
-        }),
-        {
-          padding: [35, 35]
-        }
-      );
-
-      button.hidden = true;
-
-    } catch (error) {
-
-      button.disabled = false;
-      button.textContent = 'Retry loading map';
-
-      console.error('Map loading error:', error);
-
-    }
-
-  });
-
-})();
-
-</script>
-
-<!-- END MY SCIENTIFIC JOURNEY -->
 <!-- END MULTIMODAL ARCHITECTURE -->
 <!-- CONFERENCES -->
 
