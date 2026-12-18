@@ -1125,6 +1125,74 @@ These experiences and interests continue to shape my understanding of human cons
   </div>
 
 </section>
+    <!-- INTERACTIVE RESEARCH -->
+
+<section id="interactive-research"
+         class="content-section">
+
+  <h2>AI in Action</h2>
+
+  <h3>Wheat Spike Instance Segmentation</h3>
+
+  <p>
+    Explore how deep learning enables precise
+    wheat spike phenotyping under field conditions.
+  </p>
+
+  <div style="max-width:900px;margin:25px auto;">
+
+    <div style="position:relative;
+                overflow:hidden;
+                border-radius:12px;">
+
+      <!-- Original image -->
+
+      <img src="wheat-original.jpg"
+           alt="Original wheat field image"
+           style="width:100%;display:block;">
+
+      <!-- Segmentation image -->
+
+      <img src="wheat-segmented.jpg"
+           id="segmentation-overlay"
+           alt="YOLO wheat spike segmentation"
+           style="position:absolute;
+                  inset:0;
+                  width:100%;
+                  height:100%;
+                  clip-path:inset(0 50% 0 0);">
+
+    </div>
+
+    <input type="range"
+           min="0"
+           max="100"
+           value="50"
+           aria-label="Compare original and segmented images"
+           style="width:100%;margin-top:20px;cursor:pointer;"
+           oninput="
+             document.getElementById('segmentation-overlay')
+             .style.clipPath =
+             'inset(0 ' + (100-this.value) + '% 0 0)';
+           ">
+
+    <div style="display:flex;
+                justify-content:space-between;">
+
+      <span>YOLO11x-seg Prediction</span>
+
+      <span>Original Image</span>
+
+    </div>
+
+    <p style="text-align:center;margin-top:15px;">
+      Move the slider to explore the power of AI
+      in wheat spike phenotyping.
+    </p>
+
+  </div>
+
+</section>
 <!-- CONFERENCES -->
 
 <!-- CONFERENCES -->
