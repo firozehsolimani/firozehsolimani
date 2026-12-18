@@ -1071,6 +1071,130 @@ footer {
 }
 
 </style>
+  <style>
+
+.annotation-explorer {
+  margin: 30px 0;
+  padding: 22px;
+  background: #f8fafb;
+  border: 1px solid #d5e0e5;
+  border-radius: 16px;
+  color: #173c46;
+}
+
+.annotation-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.annotation-tab {
+  padding: 15px 10px;
+  border: 1px solid #b8d5d2;
+  background: white;
+  color: #0f766e;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.annotation-tab:hover,
+.annotation-tab.active {
+  background: #0f766e;
+  color: white;
+}
+
+.annotation-progress {
+  height: 6px;
+  border-radius: 10px;
+  background: #dce8e7;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.annotation-progress span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: 10px;
+  background: #14b8a6;
+  transition: width 0.35s;
+}
+
+.annotation-panel[hidden] {
+  display: none !important;
+}
+
+.annotation-panel h3 {
+  color: #0f766e;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.annotation-panel ol {
+  padding-left: 24px;
+}
+
+.annotation-panel li {
+  padding: 12px;
+  margin: 10px 0;
+  background: white;
+  border-left: 3px solid #14b8a6;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.annotation-panel li::marker {
+  color: #0f766e;
+  font-weight: bold;
+}
+
+.annotation-panel strong {
+  color: #173c46;
+}
+
+.annotation-calibration {
+  padding: 15px;
+  background: #e6f3f1;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.annotation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.annotation-buttons button {
+  padding: 10px 20px;
+  background: #0f766e;
+  border: 0;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.annotation-buttons button: disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.annotation-explorer [aria-live] {
+  font-size: 13px;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+</style>
 </head>
 <body>
 
@@ -2131,6 +2255,572 @@ These experiences and interests continue to shape my understanding of human cons
 </section>
 
 <!-- END MULTIMODAL ARCHITECTURE -->
+    <!-- SEMI-AUTOMATED ANNOTATION -->
+
+<section id="semi-automated-annotation"
+         class="content-section">
+
+  <h2>Semi-Automated Annotation and Pseudo-Labeling</h2>
+
+  <p>
+    Led the development of an iterative,
+    human-in-the-loop annotation workflow
+    integrating model-generated pseudo-labels,
+    manual refinement, and successive model
+    retraining to efficiently expand the
+    training dataset for wheat spike
+    instance segmentation.
+  </p>
+
+  <!-- INTERACTIVE PIPELINE GOES HERE -->
+  <!-- INTERACTIVE ANNOTATION PIPELINE -->
+
+<div class="annotation-explorer"
+     id="annotation-explorer">
+
+  <h3>Interactive Pipeline Explorer</h3>
+
+  <div class="annotation-nav">
+
+    <button type="button"
+            class="annotation-tab active"
+            data-phase="0"
+            aria-pressed="true">
+      Dataset Preparation
+    </button>
+
+    <button type="button"
+            class="annotation-tab"
+            data-phase="1"
+            aria-pressed="false">
+      AI Annotation
+    </button>
+
+    <button type="button"
+            class="annotation-tab"
+            data-phase="2"
+            aria-pressed="false">
+      Label Refinement
+    </button>
+
+    <button type="button"
+            class="annotation-tab"
+            data-phase="3"
+            aria-pressed="false">
+      Phenotypic Analysis
+    </button>
+
+  </div>
+
+  <div aria-live="polite"
+       id="annotation-status">
+    Phase 1 of 4
+  </div>
+
+  <div class="annotation-progress">
+    <span id="annotation-progress-bar"></span>
+  </div>
+
+  <!-- PHASE 1 -->
+
+  <div class="annotation-panel">
+
+    <h3>Dataset Preparation</h3>
+
+    <ol>
+
+      <li>
+
+        <strong>Manual Annotation</strong>
+
+        <br>
+
+        Initial annotation of 232 wheat images
+        using Roboflow.
+
+      </li>
+
+      <li>
+
+        <strong>Sliding-Window Tiling</strong>
+
+        <br>
+
+        1024 × 1024 image crops,
+        200-pixel overlap, and crop metadata generation.
+
+      </li>
+
+      <li>
+
+        <strong>Initial YOLO11x-seg Training</strong>
+
+        <br>
+
+        Training the initial model exclusively
+        on manually annotated images.
+
+      </li>
+
+    </ol>
+
+  </div>
+
+  <!-- PHASE 2 -->
+
+  <div class="annotation-panel" hidden>
+
+    <h3>AI-Driven Annotation</## گام ۱: اضافه کردن تنظیمات طراحی
+
+در `index.html` کد زیر را درست قبل از `</head>` قرار بده:
+
+```html
+<style>
+
+.pa-explorer {
+  margin: 30px 0;
+  border: 1px solid #d5e0e5;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.pa-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pa-tab {
+  padding: 18px 10px;
+  border: 1px solid #b8d5d2;
+  background: #f0faf8;
+  color: #134e4a;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.pa-tab.active,
+.pa-tab:hover {
+  background: #0f766e;
+  color: white;
+}
+
+.pa-progress {
+  height: 6px;
+  background: #dce5e7;
+  margin: 24px 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pa-progress-fill {
+  height: 100%;
+  width: 25%;
+  border-radius: 10px;
+  background: #0d9488;
+  transition: width 0.4s;
+}
+
+.pa-phase-label {
+  font-size: 12px;
+  color: #0d9488;
+}
+
+.pa-panel {
+  padding: 10px 0;
+  animation: pa-fade 0.4s;
+}
+
+.pa-panel[hidden] {
+  display: none;
+}
+
+.pa-panel h3 {
+  color: #0f766e;
+  font-size: 21px;
+}
+
+.pa-panel ol {
+  padding-left: 25px;
+}
+
+.pa-panel li {
+  margin: 15px 0;
+  line-height: 1.7;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.pa-panel li::marker {
+  color: #0d9488;
+  font-weight: bold;
+}
+
+.pa-panel strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pa-calibration {
+  padding: 15px;
+  background: #eef7f6;
+  color: #134e4a;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.pa-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.pa-controls button {
+  background: #0f766e;
+  color: white;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pa-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@keyframes pa-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-panel {
+    animation: none;
+  }
+
+  .pa-progress-fill {
+    transition: none;
+  }
+}
+
+</style>
+<!-- INTERACTIVE ANNOTATION PIPELINE -->
+
+<div id="annotation-explorer"
+     class="pa-explorer">
+
+  <h3>Interactive Pipeline Explorer</h3>
+
+  <div class="pa-navigation">
+
+    <button type="button"
+            class="pa-tab active"
+            data-phase="0">
+      Dataset Preparation
+    </button>
+
+    <button type="button"
+            class="pa-tab"
+            data-phase="1">
+      AI Annotation
+    </button>
+
+    <button type="button"
+            class="pa-tab"
+            data-phase="2">
+      Label Refinement
+    </button>
+
+    <button type="button"
+            class="pa-tab"
+            data-phase="3">
+      Phenotypic Analysis
+    </button>
+
+  </div>
+
+  <div class="pa-progress">
+    <div class="pa-progress-fill"></div>
+  </div>
+
+  <div class="pa-phase-label"
+       aria-live="polite">
+    Phase 1 of 4
+  </div>
+
+  <!-- PHASE 1 -->
+
+  <div class="pa-panel" data-panel="0">
+
+    <h3>Dataset Preparation</h3>
+
+    <ol start="1">
+
+      <li>
+        <strong>Manual Annotation</strong>
+        Initial annotation of 232 wheat images
+        using Roboflow.
+      </li>
+
+      <li>
+        <strong>Sliding-Window Tiling</strong>
+        1024 × 1024 image crops with 200-pixel
+        overlap and crop metadata generation.
+      </li>
+
+      <li>
+        <strong>Initial YOLO11x-seg Training</strong>
+        Model training using manually annotated
+        images only.
+      </li>
+
+    </ol>
+
+  </div>
+
+  <!-- PHASE 2 -->
+
+  <div class="pa-panel"
+       data-panel="1"
+       hidden>
+
+    <h3>AI-Driven Annotation</h3>
+
+    <ol start="4">
+
+      <li>
+        <strong>Iterative Annotation Generation</strong>
+        Crop-level inference using the trained
+        YOLO11x-seg model at 1024 × 1024 resolution.
+      </li>
+
+      <li>
+        <strong>Mask Extraction</strong>
+        Extraction of binary instance masks
+        from segmentation predictions.
+      </li>
+
+      <li>
+        <strong>Interactive Calibration</strong>
+        Parameter calibration and visual
+        inspection using a preview of nine images.
+      </li>
+
+    </ol>
+
+    <details class="pa-calibration">
+
+      <summary>View Calibration Parameters</summary>
+
+      <p>Confidence: 0.15</p>
+      <p>NMS IoU: 0.35</p>
+      <p>Mask threshold: 0.50</p>
+      <p>Minimum area: 70</p>
+      <p>Maximum detections: 300</p>
+      <p>Merge IoU: 0.10</p>
+
+    </details>
+
+  </div>
+
+  <!-- PHASE 3 -->
+
+  <div class="pa-panel"
+       data-panel="2"
+       hidden>
+
+    <h3>Label Refinement and Dataset Expansion</h3>
+
+    <ol start="7">
+
+      <li>
+        <strong>Mask Refinement</strong>
+        Merging overlapping masks and removing
+        fragmented regions using mask IoU.
+      </li>
+
+      <li>
+        <strong>Polygon Extraction</strong>
+        Contour detection and Douglas–Peucker
+        polygon approximation.
+      </li>
+
+      <li>
+        <strong>YOLO Polygon Export</strong>
+        Conversion to normalized polygon
+        coordinates and YOLO segmentation
+        text files.
+      </li>
+
+      <li>
+        <strong>Roboflow Review</strong>
+        Human-in-the-loop correction of false
+        positives, false negatives, and
+        segmentation boundaries.
+      </li>
+
+      <li>
+        <strong>Expanded Annotated Dataset</strong>
+        Integration of images and reviewed
+        pseudo-labels for model retraining.
+      </li>
+
+    </ol>
+
+  </div>
+
+  <!-- PHASE 4 -->
+
+  <div class="pa-panel"
+       data-panel="3"
+       hidden>
+
+    <h3>Final Segmentation and Phenotypic Analysis</h3>
+
+    <ol start="12">
+
+      <li>
+        <strong>Final YOLO11x-seg Model</strong>
+        Training the final segmentation model
+        for quantitative wheat phenotyping.
+      </li>
+
+      <li>
+        <strong>Full-Image Reconstruction</strong>
+        Reconstruction from 1024 × 1024 crops
+        to 4000 × 3000 original images through
+        coordinate offset recovery and
+        duplicate removal.
+      </li>
+
+      <li>
+        <strong>Wheat Spike Trait Extraction</strong>
+        Spike count, spike density, canopy
+        coverage, spike area, and vegetation
+        indices.
+      </li>
+
+    </ol>
+
+  </div>
+
+  <!-- NAVIGATION CONTROLS -->
+
+  <div class="pa-controls">
+
+    <button type="button"
+            class="pa-prev"
+            disabled>
+      Previous
+    </button>
+
+    <button type="button"
+            class="pa-next">
+      Next →
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+(function () {
+
+  const explorer = document.getElementById(
+    'annotation-explorer'
+  );
+
+  const tabs = explorer.querySelectorAll('.pa-tab');
+
+  const panels = explorer.querySelectorAll('.pa-panel');
+
+  const progress = explorer.querySelector(
+    '.pa-progress-fill'
+  );
+
+  const label = explorer.querySelector(
+    '.pa-phase-label'
+  );
+
+  const prev = explorer.querySelector('.pa-prev');
+
+  const next = explorer.querySelector('.pa-next');
+
+  let current = 0;
+
+  function showPhase(index) {
+
+    current = Math.max(0, Math.min(3, index));
+
+    tabs.forEach(function (tab, i) {
+
+      tab.classList.toggle(
+        'active', i === current
+      );
+
+      tab.setAttribute(
+        'aria-pressed', String(i === current)
+      );
+
+    });
+
+    panels.forEach(function (panel, i) {
+
+      panel.hidden = i !== current;
+
+    });
+
+    progress.style.width =
+      ((current + 1) * 25) + '%';
+
+    label.textContent =
+      'Phase ' + (current + 1) + ' of 4';
+
+    prev.disabled = current === 0;
+    next.disabled = current === 3;
+
+  }
+
+  tabs.forEach(function (tab, i) {
+
+    tab.addEventListener('click', function () {
+      showPhase(i);
+    });
+
+  });
+
+  prev.addEventListener('click', function () {
+    showPhase(current - 1);
+  });
+
+  next.addEventListener('click', function () {
+    showPhase(current + 1);
+  });
+
+  showPhase(0);
+
+})();
+
+</script>
+
+<!-- END INTERACTIVE ANNOTATION PIPELINE -->
+</section>
+
+<!-- END SEMI-AUTOMATED ANNOTATION -->
 <!-- CONFERENCES -->
 
 <!-- CONFERENCES -->
